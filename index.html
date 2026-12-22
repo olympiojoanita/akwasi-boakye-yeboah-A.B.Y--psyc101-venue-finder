@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSYC101 Exam Venue Finder · OLYMPIO JOANITA FOR UGSRC GEN SEC 27' HOPEFUL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#A50E1D;--red-d:#7C0A15;--gold:#D4A21F;--gold-l:#F6E7B4;--ink:#2A1114;--white:#FFFFFF;--line:#E7D9D0;--muted:#6B5558}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.5}
+header{background:var(--red);color:var(--white);border-bottom:6px solid var(--gold);padding:32px 20px 28px}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+header p{margin:0;color:var(--gold-l)}
+header .by{margin-top:10px;color:var(--white);font-weight:600;letter-spacing:.02em}
+main{max-width:640px;margin:0 auto;padding:28px 20px 48px}
+.intro{color:var(--muted);margin:0 0 24px}
+.field{margin-bottom:18px}
+label{display:block;font-weight:600;margin-bottom:6px}
+select,input{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:6px;background:var(--white);color:var(--ink)}
+select:focus,input:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--red)}
+button{font:inherit;font-weight:600;width:100%;padding:14px;border:0;border-radius:6px;background:var(--red);color:var(--white);cursor:pointer;border-bottom:4px solid var(--gold)}
+button:hover{background:var(--red-d)}
+#result{margin-top:24px;padding:20px;border:2px dashed var(--line);border-radius:6px;color:var(--muted)}
+#result.found{border:2px solid var(--gold);border-left:8px solid var(--red);background:#FFFCF2;color:var(--ink)}
+#result.missing{border:2px solid var(--red);background:#FFF5F5;color:var(--ink)}
+.venue{font-size:1.6rem;font-weight:800;color:var(--red);margin:2px 0 6px;line-height:1.2}
+.time{display:inline-block;background:var(--gold);color:var(--ink);font-weight:800;padding:4px 12px;border-radius:4px;font-size:1.15rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:14px 0 0}
+dt{color:var(--muted)}dd{margin:0;font-weight:600}
+.advice{margin-top:32px;padding-top:20px;border-top:2px solid var(--gold);font-size:.95rem}
+.advice h2{font-size:1.1rem;margin:0 0 8px;color:var(--red)}
+.advice li{margin-bottom:6px}
+footer{background:var(--red-d);color:var(--gold-l);text-align:center;padding:18px 20px;font-size:.9rem}
+footer strong{color:var(--white)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>PSYC101 Exam Venue Finder</h1>
+  <p>Element of Psychology · 23rd December 2026</p>
+  <p class="by">Created by AKWASI BOAKYE YEBOAH (A.B.Y)</p>
+</div></header>
+
+<main>
+  <p class="intro">Choose your campus, enter your student ID, and see your venue and reporting time.</p>
+
+  <div class="field"><label for="campus">Campus</label><select id="campus"></select></div>
+  <div class="field"><label for="course">Course</label>
+    <select id="course"><option>PSYC101 — Element of Psychology</option></select></div>
+  <div class="field"><label for="sid">Student ID</label>
+    <input id="sid" inputmode="numeric" autocomplete="off" placeholder="Type your student ID"></div>
+  <button id="go" type="button">Find my venue</button>
+
+  <div id="result" role="status" aria-live="polite">Your venue will appear here.</div>
+
+  <section class="advice">
+    <h2>Important examination advice</h2>
+    <ol>
+      <li>Confirm your venue against the official examination timetable.</li>
+      <li>Do not assume classmates share your venue or time.</li>
+      <li>If you reach the area and cannot find the lab, ask campus security or an examination official.</li>
+      <li>Arrive early enough to locate your venue before the exam begins.</li>
+    </ol>
+  </section>
+</main>
+<footer><strong>OLYMPIO JOANITA FOR UGSRC GEN SEC 27' HOPEFUL</strong>. This tool is a guide; the official timetable is final.</footer>
+
+<script>
+/* Each row: [campus, venue, start time, first ID, last ID] — from IA-PSYC101 23rd Dec timetable */
+const DATA = [["City Campus","Balme-Knowledge Commons","08:30",10711074,22555058],["City Campus","Balme-IAC Training Lab","08:30",22555483,22565255],["City Campus","UGBS LAB-Opposite PRESEC","08:30",22565543,22583868],["Main Campus","Dept. of Information Studies - Lab 1","08:30",10420724,22124980],["Main Campus","Dept. of Information Studies - Lab 2","08:30",22134701,22437110],["Main Campus","J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)","08:30",22438873,22480506],["Main Campus","CoE-SCDE Lab","08:30",22481160,22524224],["Main Campus","School of Communication Studies","08:30",22524365,22527178],["Main Campus","Akuafo Hall Lab","08:30",22527263,22530853],["Main Campus","UGITD Lab 3 - Main","09:30",22530936,22540310],["Main Campus","UGITD Lab 4A","09:30",22540404,22542735],["Main Campus","UGITD Lab 4B","09:30",22542751,22544706],["Main Campus","Balme-Knowledge Commons","09:30",22544788,22551068],["Main Campus","Balme-IAC Training Lab","09:30",22551085,22553581],["Main Campus","UGBS LAB-Opposite PRESEC","09:30",22553592,22557715],["Main Campus","Dept. of Information Studies - Lab 1","09:30",22557732,22558898],["Main Campus","Dept. of Information Studies - Lab 2","09:30",22558935,22559483],["Main Campus","J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)","09:30",22559575,22561199],["Main Campus","CoE-SCDE Lab","09:30",22561205,22562024],["Main Campus","School of Communication Studies","09:30",22562049,22563858],["Main Campus","Akuafo Hall Lab","09:30",22564059,22565797],["Main Campus","UGITD Lab 3 - Main","10:30",22565972,22573454],["Main Campus","UGITD Lab 4A","10:30",22573667,22575520],["Main Campus","UGITD Lab 4B","10:30",22575531,22577759],["Main Campus","Balme-Knowledge Commons","10:30",22577821,22583042],["Main Campus","Balme-IAC Training Lab","10:30",22583072,22590353]];
+
+const $ = id => document.getElementById(id);
+const campuses = ["Main Campus","City Campus"];
+$("campus").innerHTML = campuses.map(c => `<option>${c}</option>`).join("");
+
+function fmt(t){
+  const [h,m] = t.split(":").map(Number);
+  return `${((h+11)%12)+1}:${String(m).padStart(2,"0")} ${h>=12?"PM":"AM"}`;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function find(){
+  const out = $("result");
+  const raw = $("sid").value.trim();
+  if(!/^\d+$/.test(raw)){
+    out.className = "missing";
+    out.textContent = "Enter your student ID using digits only.";
+    return;
+  }
+  const id = Number(raw), campus = $("campus").value;
+  const hits = DATA.filter(r => r[0] === campus && id >= r[3] && id <= r[4]);
+  if(hits.length){
+    out.className = "found";
+    out.innerHTML = hits.map(r => `
+      <div>Your venue</div>
+      <div class="venue">${esc(r[1])}</div>
+      <span class="time">${fmt(r[2])}</span>
+      <dl><dt>Campus</dt><dd>${esc(r[0])}</dd>
+      <dt>Course</dt><dd>PSYC101 — Element of Psychology</dd>
+      <dt>Date</dt><dd>23rd December 2026</dd></dl>`).join("<hr>");
+  } else {
+    out.className = "missing";
+    out.textContent = "No venue found for this ID on " + campus + ". Check the ID and campus, or confirm with the official timetable.";
+  }
+}
+$("go").addEventListener("click", find);
+$("sid").addEventListener("keydown", e => { if(e.key === "Enter") find(); });
+</script>
+</body>
+</html>
